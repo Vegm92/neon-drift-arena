@@ -16,7 +16,8 @@ export async function init(onMute) {
     chatOff = !!sdk.game.settings?.disableChat;
     onMute(!!sdk.game.settings?.muteAudio);
   } catch (e) {
-    console.error("CrazyGames SDK init failed", e);
+    // Off CrazyGames the SDK always refuses to init, so it is expected there, not a fault.
+    (cgBuild ? console.error : console.info)("CrazyGames SDK init failed", e);
     sdk = null;
   }
 }

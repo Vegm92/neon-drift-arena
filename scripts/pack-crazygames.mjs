@@ -3,7 +3,7 @@ import { cp, readdir, readFile, writeFile, rm } from "node:fs/promises";
 
 const at = (p) => new URL(`../${p}`, import.meta.url);
 // pad.html is site-only: the package is the lean cut, keyboard and gamepad only.
-const siteOnly = ["index.html", "pad.html", "og.jpg", "trailer.mp4", "trailer.jpg", "still-action.jpg", "still-arena.jpg", "still-race.jpg"];
+const siteOnly = ["index.html", "pad.html", "og.jpg", "trailer.mp4", "trailer.jpg", "still-action.jpg", "still-arena.jpg", "still-race.jpg", "robots.txt"];
 
 await rm(at("dist-game"), { recursive: true, force: true });
 await cp(at("dist"), at("dist-game"), { recursive: true });
